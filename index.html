@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petal &amp; Stem — Florist in Johor Bahru</title>
+<meta name="description" content="Hand-tied bouquets, same-day delivery in Johor Bahru. Build your bouquet and order on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Petal &amp; Stem</a>
+    <nav aria-label="Main">
+      <a href="#build">Build</a><a href="#ready">Ready-made</a><a href="#about">About</a><a href="#visit">Visit</a><a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero + builder -->
+  <div class="wrap hero">
+    <div>
+      <h1>Bouquets tied by hand, delivered across Johor Bahru.</h1>
+      <p class="lede">Choose a size, a style and any extras. Your order goes to us on WhatsApp, and we confirm the delivery time.</p>
+      <ul class="pts"><li>Order by 2 pm for same-day delivery</li><li>Fresh stems, cut on the morning of delivery</li><li>Free delivery on orders over RM100</li></ul>
+    </div>
+    <form class="builder" id="build" onsubmit="return false">
+      <h2>Build your bouquet</h2>
+      <svg id="art" viewBox="58 26 184 184" role="img" aria-label="Preview of your bouquet"></svg>
+      <fieldset><legend>Size</legend><div class="opts" id="size"></div></fieldset>
+      <fieldset><legend>Style</legend><div class="opts" id="style"></div></fieldset>
+      <fieldset><legend>Extras</legend><div class="opts" id="extra"></div></fieldset>
+      <fieldset><legend>Delivery</legend>
+        <div class="fields">
+          <label><span>Area</span><select id="area"></select></label>
+          <label><span>Date</span><input id="date" type="date"></label>
+          <label id="addrwrap"><span>Address</span><input id="addr" type="text" placeholder="Street, building or unit" autocomplete="street-address"></label>
+        </div>
+        <p class="warn" id="warn" role="alert"></p>
+      </fieldset>
+      <div class="total"><div><small>Total</small><br><b id="price">RM0</b><br><small id="breakdown"></small></div><a class="btn" id="order" href="#" target="_blank" rel="noopener">Order on WhatsApp</a></div>
+    </form>
+  </div>
+
+  <!-- Ready-made bouquets -->
+  <section id="ready"><div class="wrap">
+    <h2>Ready-made favourites</h2>
+    <p class="sub">Start from one of these, then change anything in the builder.</p>
+    <div class="cards" id="presets"></div>
+  </div></section>
+
+  <!-- How it works -->
+  <section id="how" class="tint"><div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Build</h3><p>Pick a size, a style and any extras.</p></li>
+      <li><h3>Message us</h3><p>Send the order on WhatsApp with the delivery address and a time.</p></li>
+      <li><h3>We confirm</h3><p>We reply with the final price and a payment link.</p></li>
+      <li><h3>We deliver</h3><p>Your bouquet is cut, tied and delivered the same day.</p></li>
+    </ol>
+  </div></section>
+
+  <!-- About -->
+  <section id="about"><div class="wrap about">
+    <div>
+      <h2>A small shop, tied by hand</h2>
+      <p>Petal &amp; Stem is a two-person florist in Johor Bahru. We buy stems from the market each morning and tie every bouquet ourselves, so no two look exactly the same.</p>
+      <p>We keep the range small on purpose. That way the flowers are fresh, and we can tell you what is in season.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Since</dt><dd>2019</dd></div>
+      <div><dt>Bouquets a week</dt><dd>200+</dd></div>
+      <div><dt>Delivery</dt><dd>Same day</dd></div>
+    </dl>
+  </div></section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="tint"><div class="wrap">
+    <h2>What customers say</h2>
+    <div class="cards three">
+      <figure class="box"><blockquote>The bouquet looked just like the preview, and it arrived on time for my mum's birthday.</blockquote><figcaption>Aisyah, Skudai</figcaption></figure>
+      <figure class="box"><blockquote>Easy to order. I picked the size and sent one message, and that was it.</blockquote><figcaption>Daniel, Mount Austin</figcaption></figure>
+      <figure class="box"><blockquote>Fresh flowers that lasted over a week. I'll order again for our anniversary.</blockquote><figcaption>Mei Ling, Johor Bahru</figcaption></figure>
+    </div>
+    <p class="note">Sample reviews for this demo project.</p>
+  </div></section>
+
+  <!-- Visit -->
+  <section id="visit"><div class="wrap">
+    <h2>Visit or get a delivery</h2>
+    <div class="two">
+      <div class="box"><h3>Shop hours</h3><dl class="hrs"><dt>Mon–Fri</dt><dd>9 am – 6 pm</dd><dt>Saturday</dt><dd>9 am – 4 pm</dd><dt>Sunday</dt><dd>Closed</dd></dl><p class="addr">12 Jalan Contoh, Taman Sample, Johor Bahru</p></div>
+      <div class="box"><h3>Delivery areas</h3><ul><li>Johor Bahru city and Taman Sutera</li><li>Skudai and Mount Austin</li><li>Iskandar Puteri (RM10)</li></ul></div>
+    </div>
+  </div></section>
+
+  <!-- FAQ -->
+  <section id="faq" class="tint"><div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Can I choose the exact flowers?</summary><p>The style sets the colours and mood. Tell us any must-have or must-avoid flowers in your WhatsApp message and we will match it where we can.</p></details>
+    <details><summary>How do I pay?</summary><p>We send a payment link after you message us. Cash on pickup is also fine.</p></details>
+    <details><summary>Can I add a handwritten card?</summary><p>Yes. Pick the card extra and send your message in the chat.</p></details>
+    <details><summary>What if nobody is home?</summary><p>The driver calls you first. If nobody answers, we leave it with a neighbour or reception, or rebook for the next day.</p></details>
+  </div></section>
+
+  <!-- Final call to action -->
+  <section class="cta"><div class="wrap">
+    <h2>Ready to order?</h2>
+    <p>Build your bouquet and send it to us in one tap.</p>
+    <a class="btn" href="#build">Build a bouquet</a>
+  </div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Petal &amp; Stem</strong><br>12 Jalan Contoh, Taman Sample, Johor Bahru</div>
+    <div>Mon–Fri 9 am – 6 pm<br>Sat 9 am – 4 pm</div>
+    <div>hello@petalandstem.example<br>&copy; 2026 Petal &amp; Stem. Demo project.</div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
