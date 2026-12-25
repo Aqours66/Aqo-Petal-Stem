@@ -13,10 +13,10 @@ const NUM = "60123456789"; // demo number, replace with the shop's WhatsApp numb
 
 /* Ready-made bouquets: size = index in SIZES, extras = indexes in EXTRAS */
 const PRESETS = [
-  { name: "Morning Market", note: "Bright mixed stems, the shop's everyday favourite.", size: 1, style: "Wild", extras: [] },
-  { name: "Thank You", note: "Soft colours with a handwritten card.", size: 0, style: "Pastel", extras: [1] },
-  { name: "Anniversary", note: "Deep reds and greens, in a vase.", size: 2, style: "Classic", extras: [0, 1] },
-  { name: "Get Well Soon", note: "Light, cheerful and easy to keep on a desk.", size: 0, style: "Wild", extras: [0] },
+  { name: "Morning Market", img: "images/p1.webp", note: "Bright mixed stems, the shop's everyday favourite.", size: 1, style: "Wild", extras: [] },
+  { name: "Thank You", img: "images/p2.webp", note: "Soft colours with a handwritten card.", size: 0, style: "Pastel", extras: [1] },
+  { name: "Anniversary", img: "images/p3.webp", note: "Pink roses in a glass vase.", size: 2, style: "Classic", extras: [0, 1] },
+  { name: "Get Well Soon", img: "images/p4.webp", note: "Light, cheerful and easy to keep on a desk.", size: 0, style: "Wild", extras: [0] },
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -116,7 +116,8 @@ function update() {
   $("addrwrap").hidden = pickup;
   $("price").textContent = "RM" + total;
   $("breakdown").textContent = pickup ? "Pickup, no delivery fee" : delivery ? `Includes RM${delivery} delivery` : "Free delivery";
-  $("art").innerHTML = bouquet(size, style);
+  $("art").src = { Wild: "images/p1.webp", Classic: "images/p3.webp", Pastel: "images/p2.webp" }[style];
+  $("art").alt = style + " style bouquet";
 
   // Closed on Sundays
   const date = $("date").value;
@@ -144,7 +145,7 @@ $("order").addEventListener("click", (e) => { if ($("order").getAttribute("aria-
 /* ---------- Ready-made cards ---------- */
 $("presets").innerHTML = PRESETS.map((p, i) => `
   <article class="preset">
-    <svg viewBox="58 26 184 184" role="img" aria-label="${p.name} bouquet">${bouquet(p.size, p.style)}</svg>
+    <img src="${p.img}" alt="${p.name} flowers" loading="lazy">
     <div>
       <h3>${p.name}</h3>
       <p>${p.note}</p>
@@ -170,21 +171,71 @@ $("presets").addEventListener("click", (e) => {
 
 update();
 
-/* Scroll reveal: sections fade up as they come into view (skipped when the visitor prefers less motion) */
-(function () {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-  document.documentElement.classList.add("js");
-  const items = document.querySelectorAll("section h2, .sub, .preset, .steps li, .about > *, #reviews .box, #visit .box, details, .cta .wrap > *");
-  const seen = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("in");
-      seen.unobserve(entry.target);
-    });
-  }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
-  items.forEach((el) => {
-    el.setAttribute("data-r", "");
-    el.style.setProperty("--d", ([...el.parentNode.children].indexOf(el) % 4) * 0.08 + "s");
-    seen.observe(el);
+
+/* Looping carousels: the first card moves to the back after each step */
+document.querySelectorAll("#presets, #reviews .cards").forEach((track) => {
+  const car = document.createElement("div");
+  car.className = "car";
+  track.before(car);
+  car.append(track);
+  const items = [...track.children];
+  const nav = document.createElement("div");
+  nav.className = "arrows";
+  nav.innerHTML = '<button type="button" aria-label="Previous">‹</button><span class="dots">' + items.map(() => "<i></i>").join("") + '</span><button type="button" aria-label="Next">›</button><button type="button" class="pause"></button>';
+  car.after(nav);
+  const [prev, dots, next, pause] = nav.children;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let busy = false, paused = calm, held = false, seen = false, startX = null;
+  const sync = () => {
+    const per = Math.round(car.clientWidth / track.firstElementChild.offsetWidth);
+    [...track.children].forEach((el, i) => { el.inert = i >= Math.max(per, 1); });
+    [...dots.children].forEach((d, i) => d.classList.toggle("on", items[i] === track.firstElementChild));
+    pause.textContent = paused ? "▶" : "❚❚";
+    pause.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+  };
+  const move = (dir) => {
+    if (busy) return;
+    busy = true;
+    const step = track.firstElementChild.offsetWidth + parseFloat(getComputedStyle(track).columnGap);
+    if (dir < 0) track.prepend(track.lastElementChild);
+    [...track.children].forEach((el) => { el.inert = false; });
+    const frames = [{ transform: "translateX(0)" }, { transform: `translateX(${-step}px)` }];
+    track.animate(dir > 0 ? frames : frames.reverse(), { duration: calm ? 0 : 600, easing: "ease-in-out" }).onfinish = () => {
+      if (dir > 0) track.append(track.firstElementChild);
+      busy = false;
+      sync();
+    };
+  };
+  prev.onclick = () => move(-1);
+  next.onclick = () => move(1);
+  pause.onclick = () => { paused = !paused; sync(); };
+  car.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") held = true; });
+  car.addEventListener("pointerleave", () => { held = false; });
+  car.addEventListener("pointerdown", (e) => { startX = e.clientX; held = true; });
+  car.addEventListener("pointercancel", () => { startX = null; held = false; });
+  car.addEventListener("pointerup", (e) => {
+    if (startX !== null && Math.abs(e.clientX - startX) > 40) move(e.clientX < startX ? 1 : -1);
+    startX = null;
+    if (e.pointerType !== "mouse") held = false;
   });
-})();
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(car);
+  setInterval(() => { if (seen && !paused && !held && !car.contains(document.activeElement) && !document.hidden) move(1); }, 3500);
+  new ResizeObserver(sync).observe(car);
+});
+
+/* Sections rise into view once */
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const seen = new IntersectionObserver((list) => list.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
+  }), { threshold: 0.1 });
+  document.querySelectorAll(".strip, #ready .wrap, .builder, .steps, .about, #reviews .wrap, #visit .wrap, #faq .wrap")
+    .forEach((el) => { el.classList.add("rv"); seen.observe(el); });
+}
+
+/* Builder photo fades when the style changes */
+let shown = $("art").src;
+$("art").addEventListener("load", () => {
+  if ($("art").src === shown) return;
+  shown = $("art").src;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) $("art").animate([{ opacity: 0 }, { opacity: 1 }], 400);
+});

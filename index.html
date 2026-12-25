@@ -7,7 +7,7 @@
 <meta name="description" content="Hand-tied bouquets, same-day delivery in Johor Bahru. Build your bouquet and order on WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,22 +16,41 @@
   <div class="wrap">
     <a class="logo" href="#top">Petal &amp; Stem</a>
     <nav aria-label="Main">
-      <a href="#build">Build</a><a href="#ready">Ready-made</a><a href="#about">About</a><a href="#visit">Visit</a><a href="#faq">FAQ</a>
+      <a href="#ready">Shop</a><a href="#build">Build</a><a href="#about">About</a><a href="#visit">Visit</a><a href="#faq">FAQ</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <!-- Hero + builder -->
-  <div class="wrap hero">
-    <div>
-      <h1>Bouquets tied by hand, delivered across Johor Bahru.</h1>
-      <p class="lede">Choose a size, a style and any extras. Your order goes to us on WhatsApp, and we confirm the delivery time.</p>
-      <ul class="pts"><li>Order by 2 pm for same-day delivery</li><li>Fresh stems, cut on the morning of delivery</li><li>Free delivery on orders over RM100</li></ul>
+  <div class="hero"><div class="wrap">
+    <p class="word" aria-hidden="true">Flowers</p>
+    <img class="bq" src="images/hero.webp" alt="Pink and cream rose bouquet tied with ribbon">
+    <div class="intro">
+      <h1>Tied by hand in Johor Bahru</h1>
+      <p>Order by 2 pm and we deliver your bouquet the same day.</p>
+      <p class="rate"><span aria-hidden="true">★★★★★</span> 4.9 from 325 reviews</p>
+      <a class="btn" href="#build">Build a bouquet</a> <a class="from" href="#ready">From RM45</a>
     </div>
-    <form class="builder" id="build" onsubmit="return false">
+  </div></div>
+
+  <ul class="strip wrap">
+    <li><b>Fresh stems</b>Cut the morning we deliver</li>
+    <li><b>Same-day delivery</b>Order before 2 pm</li>
+    <li><b>Free delivery</b>On orders over RM100</li>
+    <li><b>Handwritten cards</b>Add one for RM5</li>
+  </ul>
+
+
+  <!-- Ready-made bouquets -->
+  <section id="ready"><div class="wrap">
+    <h2>Shop fresh flowers</h2>
+    <p class="sub">Start from one of these, then change anything in the builder.</p>
+    <div class="cards" id="presets"></div>
+  </div></section>
+
+  <section class="make"><div class="wrap"><form class="builder" id="build" onsubmit="return false">
       <h2>Build your bouquet</h2>
-      <svg id="art" viewBox="58 26 184 184" role="img" aria-label="Preview of your bouquet"></svg>
+      <img id="art" src="images/p1.webp" alt="Wild style bouquet">
       <fieldset><legend>Size</legend><div class="opts" id="size"></div></fieldset>
       <fieldset><legend>Style</legend><div class="opts" id="style"></div></fieldset>
       <fieldset><legend>Extras</legend><div class="opts" id="extra"></div></fieldset>
@@ -44,15 +63,7 @@
         <p class="warn" id="warn" role="alert"></p>
       </fieldset>
       <div class="total"><div><small>Total</small><br><b id="price">RM0</b><br><small id="breakdown"></small></div><a class="btn" id="order" href="#" target="_blank" rel="noopener">Order on WhatsApp</a></div>
-    </form>
-  </div>
-
-  <!-- Ready-made bouquets -->
-  <section id="ready"><div class="wrap">
-    <h2>Ready-made favourites</h2>
-    <p class="sub">Start from one of these, then change anything in the builder.</p>
-    <div class="cards" id="presets"></div>
-  </div></section>
+    </form></div></section>
 
   <!-- How it works -->
   <section id="how" class="tint"><div class="wrap">
@@ -83,10 +94,10 @@
   <section id="reviews" class="tint"><div class="wrap">
     <h2>What customers say</h2>
     <div class="cards three">
-      <figure class="box"><blockquote>The bouquet looked just like the preview, and it arrived on time for my mum's birthday.</blockquote><figcaption>Aisyah, Skudai</figcaption></figure>
-      <figure class="box"><blockquote>Easy to order. I picked the size and sent one message, and that was it.</blockquote><figcaption>Daniel, Mount Austin</figcaption></figure>
-      <figure class="box"><blockquote>Fresh flowers that lasted over a week. I'll order again for our anniversary.</blockquote><figcaption>Mei Ling, Johor Bahru</figcaption></figure>
-    </div>
+      <figure class="box"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><blockquote>The bouquet looked just like the preview, and it arrived on time for my mum's birthday.</blockquote><figcaption>Aisyah, Skudai</figcaption></figure>
+      <figure class="box"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><blockquote>Easy to order. I picked the size and sent one message, and that was it.</blockquote><figcaption>Daniel, Mount Austin</figcaption></figure>
+      <figure class="box"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><blockquote>Fresh flowers that lasted over a week. I'll order again for our anniversary.</blockquote><figcaption>Mei Ling, Johor Bahru</figcaption></figure>
+    <figure class="box"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><blockquote>The colours were even nicer in person. My wife loved it.</blockquote><figcaption>Hafiz, Taman Sutera</figcaption></figure><figure class="box"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><blockquote>I forgot our anniversary until noon and they still delivered that day.</blockquote><figcaption>Kevin, Iskandar Puteri</figcaption></figure><figure class="box"><span class="stars" role="img" aria-label="5 out of 5">★★★★★</span><blockquote>Simple, pretty and not overdone. The handwritten card was a nice touch.</blockquote><figcaption>Priya, Skudai</figcaption></figure></div>
     <p class="note">Sample reviews for this demo project.</p>
   </div></section>
 
